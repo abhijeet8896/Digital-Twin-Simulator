@@ -1,0 +1,139 @@
+project:
+  name: "Digital Twin Business Analytics"
+  version: "1.0.0"
+  description: "Production-grade digital twin simulation system for retail business analytics"
+
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  synthetic_samples: 1000
+  train_split: 0.8
+  validation_split: 0.1
+  test_split: 0.1
+  random_seed: 42
+
+etl:
+  date_column: "date"
+  target_columns:
+    - "demand"
+    - "revenue"
+    - "profit"
+  feature_columns:
+    - "price"
+    - "discount"
+    - "promotion"
+    - "marketing_spend"
+    - "loyalty_rewards"
+    - "competitor_price"
+    - "inflation_rate"
+    - "is_holiday"
+    - "day_of_week"
+    - "month"
+    - "quarter"
+    - "week_of_year"
+    - "price_elasticity_index"
+    - "promotion_uplift_factor"
+    - "seasonal_index"
+    - "competitor_price_ratio"
+  outlier_method: "iqr"
+  outlier_threshold: 3.0
+  missing_strategy: "interpolate"
+
+models:
+  save_path: "outputs/models"
+  demand_model: "xgboost"
+  pricing_model: "xgboost"
+  churn_model: "random_forest"
+  forecast_model: "prophet"
+  hyperparameter_tuning: true
+  cv_folds: 5
+  xgboost_params:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+  random_forest_params:
+    n_estimators: 150
+    max_depth: 8
+    random_state: 42
+  prophet_params:
+    changepoint_prior_scale: 0.05
+    seasonality_prior_scale: 10
+    yearly_seasonality: true
+    weekly_seasonality: true
+    daily_seasonality: false
+
+simulation:
+  monte_carlo_iterations: 1000
+  sensitivity_perturbation: 0.1
+  scenario_horizon_days: 90
+  random_seed: 42
+  confidence_interval: 0.95
+
+business_rules:
+  price_elasticity:
+    base_elasticity: -1.5
+    premium_segment_multiplier: 0.7
+    budget_segment_multiplier: 1.3
+  promotion_uplift:
+    base_uplift: 0.20
+    max_uplift: 0.50
+    fatigue_threshold: 4
+    fatigue_decay: 0.10
+  holiday_multipliers:
+    christmas: 2.0
+    thanksgiving: 1.8
+    black_friday: 2.5
+    new_year: 1.4
+    easter: 1.2
+    default: 1.0
+  seasonal_demand:
+    Q1: 0.85
+    Q2: 1.05
+    Q3: 1.10
+    Q4: 1.30
+  competitor_effects:
+    price_sensitivity: 0.30
+    quality_perception: 0.20
+  loyalty_rewards:
+    retention_boost_per_point: 0.002
+    churn_reduction_cap: 0.25
+  marketing_effectiveness:
+    base_roi: 2.5
+    diminishing_returns_threshold: 50000
+    saturation_factor: 0.8
+  cost_structure:
+    cogs_ratio: 0.55
+    operating_expense_ratio: 0.20
+    base_margin: 0.25
+
+kpis:
+  revenue_target_growth: 0.10
+  profit_margin_target: 0.20
+  churn_rate_max: 0.10
+  customer_retention_min: 0.85
+  roi_minimum: 2.0
+  forecast_accuracy_min: 0.90
+
+analytics:
+  shap_sample_size: 200
+  recommendation_top_n: 5
+  sensitivity_parameters:
+    - "price"
+    - "discount"
+    - "marketing_spend"
+    - "promotion"
+
+dashboard:
+  title: "Digital Twin Business Analytics"
+  theme: "dark"
+  refresh_interval: 30
+  default_scenario: "baseline"
+  chart_height: 400
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "outputs/logs/digital_twin.log"
